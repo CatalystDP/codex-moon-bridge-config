@@ -1,0 +1,80 @@
+mode: "Transform"
+
+log:
+  level: "info"   # debug / info / warn / error
+  format: "text"  # text / json
+
+server:
+  addr: "127.0.0.1:38440"
+
+models:
+  deepseek-v4-pro:
+    context_window: 1000000
+    max_output_tokens: 384000
+    display_name: "DeepSeek V4 Pro"
+    description: "DeepSeek V4 with selectable high/xhigh reasoning effort."
+    default_reasoning_level: "high"
+    supported_reasoning_levels:
+      - effort: "high"
+        description: "High reasoning effort"
+      - effort: "xhigh"
+        description: "Extra high reasoning effort (maps to DeepSeek max)"
+    supports_reasoning_summaries: true
+    default_reasoning_summary: "auto"
+    web_search:
+      support: "auto"  # auto / enabled / disabled / injected
+    extensions:
+      deepseek_v4:
+        enabled: true
+      visual:
+        enabled: false
+
+  deepseek-v4-flash:
+    context_window: 1000000
+    max_output_tokens: 384000
+    display_name: "DeepSeek V4 Flash"
+    description: "DeepSeek V4 Flash with selectable high/xhigh reasoning effort."
+    default_reasoning_level: "high"
+    supported_reasoning_levels:
+      - effort: "high"
+        description: "High reasoning effort"
+      - effort: "xhigh"
+        description: "Extra high reasoning effort (maps to DeepSeek max)"
+    supports_reasoning_summaries: true
+    default_reasoning_summary: "auto"
+    web_search:
+      support: "auto"  # auto / enabled / disabled / injected
+    extensions:
+      deepseek_v4:
+        enabled: true
+      visual:
+        enabled: false
+
+providers:
+  deepseek:
+    base_url: "https://api.deepseek.com/anthropic"
+    api_key: "replace-with-your-deepseek-api-key"
+    version: "2023-06-01"
+    user_agent: "moonbridge/1.0"
+    web_search:
+      support: "auto"
+    offers:
+      - model: deepseek-v4-pro
+        pricing:
+          input_price: 2
+          output_price: 8
+          cache_write_price: 1
+          cache_read_price: 0.2
+      - model: deepseek-v4-flash
+        pricing:
+          input_price: 1
+          output_price: 2
+          cache_write_price: 1
+          cache_read_price: 0.02
+
+routes:
+  # Optional aliases. Provider models are listed directly in the catalog;
+  # routes are only used to add friendly names.
+  moonbridge:
+    model: deepseek-v4-flash
+    provider: deepseek
